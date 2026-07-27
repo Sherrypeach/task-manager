@@ -1,0 +1,48 @@
+:root{
+  --ink:#0B2545; --cyan:#5FC9D6; --paper:#F6F4EE; --paper-dim:#EAE7DD;
+  --amber:#E8A33D; --graphite:#33404D; --red:#C4472E;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+h1{font-family:'Space Grotesk',sans-serif;}
+
+header, footer{
+  background:var(--ink); color:var(--paper); padding:16px 5vw;
+  display:flex; justify-content:space-between; font-size:0.78rem;
+}
+footer{justify-content:center; font-size:0.7rem;}
+
+main{max-width:680px; margin:0 auto; padding:50px 5vw;}
+main h1{font-size:2rem; margin-bottom:8px;}
+main .sub{color:var(--graphite); font-size:0.95rem; margin-bottom:24px;}
+main .sub code{background:var(--paper-dim); padding:1px 5px; font-family:'IBM Plex Mono'; font-size:0.85rem;}
+
+.error-box{
+  background:#fbeae6; border:1px solid var(--red); color:#8a2a17;
+  padding:10px 14px; margin-bottom:16px; font-size:0.9rem;
+}
+
+.add-form{display:flex; gap:8px; margin-bottom:26px;}
+.add-form input{
+  flex:1; padding:10px 12px; border:1px solid var(--ink); font-family:'Inter'; font-size:0.9rem;
+}
+.add-form button{
+  background:var(--amber); border:1px solid var(--ink); color:var(--ink); font-weight:600;
+  padding:10px 16px; cursor:pointer; font-family:'IBM Plex Mono'; font-size:0.78rem; text-transform:uppercase;
+}
+
+ul.task-list{list-style:none;}
+ul.task-list li{
+  display:flex; align-items:center; gap:10px; padding:12px 6px; border-bottom:1px dashed rgba(11,37,69,0.2);
+}
+ul.task-list li.done .text{text-decoration:line-through; color:#999;}
+ul.task-list li .text{flex:1; font-size:0.95rem;}
+ul.task-list li.empty{color:#999; font-style:italic;}
+
+.inline-form{display:inline;}
+.inline-form button{
+  background:none; border:1px solid var(--ink); font-family:'IBM Plex Mono'; font-size:0.68rem;
+  padding:5px 9px; cursor:pointer; color:var(--ink); text-transform:uppercase;
+}
+.inline-form button.del{border-color:var(--red); color:var(--red);}

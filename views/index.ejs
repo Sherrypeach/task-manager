@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Manager — MVC + REST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header>
+  <span class="mono">Task Manager · Node.js / Express / PostgreSQL</span>
+  <span class="mono">MVC + REST API</span>
+</header>
+
+<main>
+  <h1>Tasks</h1>
+  <p class="sub">Server-rendered view (EJS) backed by a PostgreSQL-persisted Model. The same data is also exposed as a JSON API at <code>/api/tasks</code>.</p>
+
+  <% if (error) { %>
+    <div class="error-box"><%= error %></div>
+  <% } %>
+
+  <form action="/tasks" method="POST" class="add-form">
+    <input type="text" name="title" placeholder="Add a new task…" maxlength="120" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul class="task-list">
+    <% if (tasks.length === 0) { %>
+      <li class="empty">No tasks yet — add one above.</li>
+    <% } %>
+    <% tasks.forEach(function(task) { %>
+      <li class="<%= task.done ? 'done' : '' %>">
+        <span class="text"><%= task.title %></span>
+        <form action="/tasks/<%= task.id %>/toggle" method="POST" class="inline-form">
+          <button type="submit"><%= task.done ? 'Undo' : 'Done' %></button>
+        </form>
+        <form action="/tasks/<%= task.id %>/delete" method="POST" class="inline-form">
+          <button type="submit" class="del">Delete</button>
+        </form>
+      </li>
+    <% }); %>
+  </ul>
+</main>
+
+<footer class="mono">Task Manager — MVC architecture demo</footer>
+</body>
+</html>
